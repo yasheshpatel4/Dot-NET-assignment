@@ -1,0 +1,23 @@
+﻿
+@model IEnumerable<DAL.Models.Product>
+
+@{
+    ViewData["Title"] = "Products";
+}
+
+<h1>Product List</h1>
+
+<div class="alert alert-info">
+    Total Products in Stock: <strong>@ViewBag.TotalProducts</strong>
+</div>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Create New</a>
+</p>
+
+<div class="row">
+    @foreach (var item in Model)
+    {
+        @Html.Partial("_ProductCard", item)
+    }
+</div>

@@ -1,0 +1,22 @@
+﻿
+@model DAL.Models.Product
+
+<div class="col-md-4 mb-4">
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h5 class="card-title">@Html.DisplayFor(modelItem => modelItem.Name)</h5>
+            <p class="card-text">
+                <strong>Price:</strong> $@Html.DisplayFor(modelItem => modelItem.Price)<br />
+                <strong>Qty:</strong> @Html.DisplayFor(modelItem => modelItem.Quantity)<br />
+                <strong>Category:</strong> @Html.DisplayFor(modelItem => modelItem.Category)
+            </p>
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="btn-group">
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-sm btn-outline-secondary">Edit</a>
+                    <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-sm btn-outline-secondary">Details</a>
+                    <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-sm btn-outline-danger" onclick="return confirm('Are you sure you want to delete this product?');">Delete</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
