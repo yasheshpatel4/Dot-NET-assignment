@@ -1,0 +1,46 @@
+# .gitignore for .NET Core Multi-Module Project
+
+## Build Results
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+# Build output in solution folder
+/artifacts/
+
+## IDE and Editor Settings
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.sln.docstates
+
+# JetBrains Rider
+.idea/
+*.sln.iml
+
+# VS Code
+.vscode/
+
+## Operating System Files
+.DS_Store
+Thumbs.db
+
+## User Secrets
+# It is highly recommended to NOT commit secrets, including user-secrets
+secrets.json
+
+## Packages and Dependencies
+# NuGet packages folder
+*/packages/*
+# Or if using global packages folder
+*.nupkg
+
+## Project-Specific
+# Ignore appsettings.json if it contains secrets
+# appsettings.Development.json
+# appsettings.Production.json
+
+# If using SQL Server LocalDB
+*.mdf
+*.ldf
