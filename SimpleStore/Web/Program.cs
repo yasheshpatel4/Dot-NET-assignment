@@ -3,9 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using BLL.Services;
 using DAL.Data;
 using DAL.Models;
-using DAL.Repo;
 using Web.Middleware;
-
 
 var builder = WebApplication.CreateBuilder(args);
 

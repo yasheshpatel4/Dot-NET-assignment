@@ -1,0 +1,22 @@
+﻿@model DAL.Models.Product
+
+<div class="col-md-4 mb-4">
+    <div class="card ">
+        <div class="card-body">
+            <h5 class="card-title">@Model.Name</h5>
+            <p class="card-text">
+                <strong>Price:</strong> $@Model.Price<br />
+                <strong>Qty:</strong> @Model.Quantity<br />
+                <strong>Category:</strong> @Model.Category<br/>
+            </p>
+            <div class="m-2">
+                <div class="btn-group m-2">
+                    @* <a asp-action="Edit" class="m-2" asp-route-id="@Model.Id">Edit</a> *@
+                    <form asp-action="Delete" asp-route-id="@Model.Id" method="post" >
+                        <button Class="border-2" type="submit" class="btn">Delete</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

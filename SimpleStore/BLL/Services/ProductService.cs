@@ -21,18 +21,18 @@ namespace BLL.Services
         public async Task<Product> GetProductByIdAsync(int id) => await _productRepository.GetByIdAsync(id);
         public async Task<int> GetProductCountAsync() => await _productRepository.GetTotalCountAdoAsync();
 
-        // Add, Edit with Business Logic Validation (Feature BLL Task)
+        
         public async Task AddProductAsync(Product product)
         {
-            if (string.IsNullOrWhiteSpace(product.Name) || product.Name.Contains("Price"))
-            {
-                throw new ArgumentException("Product name cannot be empty or contain the word 'Price'.");
-            }
-            if (product.Price <= 0)
-            {
-                throw new ArgumentException("Price must be positive.");
-            }
             await _productRepository.AddAsync(product);
+        }
+        public async Task UpdateProductAsync(Product product)
+        {
+            await _productRepository.UpdateAsync(product);
+        }
+        public async Task DeleteProductAsync(int id)
+        {
+            await _productRepository.DeleteAsync(id);
         }
     }
 }

@@ -29,17 +29,14 @@ namespace DAL.Repo
         }
         public async Task UpdateAsync(Product product)
         {
-            _context.Entry(product).State = EntityState.Modified;
+            _context.Products.Update(product);
             await _context.SaveChangesAsync();
         }
         public async Task DeleteAsync(int id)
         {
             var product = await _context.Products.FindAsync(id);
-            if (product != null)
-            {
-                _context.Products.Remove(product);
-                await _context.SaveChangesAsync();
-            }
+            _context.Products.Remove(product);
+            await _context.SaveChangesAsync();
         }
         public async Task<int> GetTotalCountAdoAsync()
         {
